@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto bg-white rounded-lg shadow">
+
+    <div class="border-b px-8 py-5">
+
+        <h2 class="text-2xl font-bold">
+
+            Registrar devolución
+
+        </h2>
+
+        <p class="text-gray-500">
+
+            Ingrese la información de la devolución.
+
+        </p>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="p-8 space-y-6">
+
+            <div>
+
+                <label class="block mb-2 font-semibold">
+
+                    Cliente
+
+                </label>
+
+                <select
+                    name="cliente"
+                    class="w-full border rounded px-4 py-2">
+
+                    <option value="" selected disabled>
+
+                        Seleccione un cliente
+
+                    </option>
+
+                    {% for cliente in clientes %}
+
+                    <option value="{{ cliente.id }}">
+
+                        {{ cliente.nombre }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="grid grid-cols-12 gap-4 items-end">
+
+                <div class="col-span-7">
+
+                    <label class="block mb-2 font-semibold">
+
+                        Producto
+
+                    </label>
+
+                    <select id="producto" class="w-full border rounded px-4 py-2">
+
+                        {% for producto in productos %}
+
+                        <option value="{{ producto.id }}">
+
+                            {{ producto.nombre }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-span-3">
+
+                    <label class="block mb-2 font-semibold">
+
+                        Cantidad
+
+                    </label>
+
+                    <input
+                        id="cantidad"
+                        type="number"
+                        min="1"
+                        class="w-full border rounded px-4 py-2">
+
+                </div>
+
+                <div class="col-span-2">
+
+                    <button
+                        id="btnAgregar"
+                        type="button"
+                        class="w-full bg-gray-800 text-white rounded py-2">
+
+                        Agregar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3 class="font-semibold mb-4">
+
+                    Productos agregados
+
+                </h3>
+
+                <table class="w-full border rounded">
+
+                    <thead class="bg-gray-100">
+
+                        <tr>
+
+                            <th class="text-left p-3">
+
+                                Producto
+
+                            </th>
+
+                            <th class="text-left p-3">
+
+                                Cantidad
+
+                            </th>
+
+                            <th class="text-left p-3">
+
+                                Acción
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tablaProductos">
+
+                        <tr>
+
+                            <td colspan="3"
+                                class="text-center py-8 text-gray-500">
+
+                                No se han agregado productos.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2 font-semibold">
+
+                    Motivo
+
+                </label>
+
+                <textarea
+                    rows="4"
+                    name="motivo"
+                    class="w-full border rounded px-4 py-2"></textarea>
+
+            </div>
+
+            <div class="flex justify-end gap-4">
+
+                <a href="#"
+                   class="border rounded px-6 py-2">
+
+                    Cancelar
+
+                </a>
+                <input
+                    type="hidden"
+                    id="productos_json"
+                    name="productos_json">
+                <button
+                    type="submit"
+                    class="bg-red-900 text-white px-6 py-2 rounded">
+
+                    Registrar devolución
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+<script>
+
+const productos = [];
+
+const btnAgregar = document.getElementById("btnAgregar");
+const tabla = document.getElementById("tablaProductos");
+const inputJson = document.getElementById("productos_json");
+
+btnAgregar.addEventListener("click", () => {
+
+    const select = document.getElementById("producto");
+    const cantidad = document.getElementById("cantidad");
+
+    if (cantidad.value === "" || Number(cantidad.value) <= 0) {
+        return;
+    }
+
+    productos.push({
+        producto_id: Number(select.value),
+        cantidad: Number(cantidad.value)
+    });
+
+    renderTabla();
+
+    cantidad.value = "";
+});
+
+function renderTabla(){
+
+    if(productos.length===0){
+
+        tabla.innerHTML=`
+        <tr>
+            <td colspan="3" class="text-center py-8 text-gray-500">
+                No se han agregado productos.
+            </td>
+        </tr>
+        `;
+
+        inputJson.value="[]";
+
+        return;
+    }
+
+    tabla.innerHTML="";
+
+    productos.forEach((p,index)=>{
+
+        const nombre=document.querySelector(
+            "#producto option[value='"+p.producto_id+"']"
+        ).textContent;
+
+        tabla.innerHTML+=`
+        <tr class="border-t">
+            <td class="p-3">${nombre}</td>
+            <td class="p-3">${p.cantidad}</td>
+            <td class="p-3">
+                <button
+                    type="button"
+                    onclick="eliminar(${index})"
+                    class="text-red-700">
+                    Eliminar
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+
+    inputJson.value=JSON.stringify(productos);
+
+}
+
+function eliminar(index){
+
+    productos.splice(index,1);
+
+    renderTabla();
+
+}
+
+</script>
+{% endblock %}

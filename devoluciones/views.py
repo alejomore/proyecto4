@@ -1,0 +1,73 @@
+from django.shortcuts import render, redirect
+import json
+
+from .api import (
+    obtener_devoluciones,
+    obtener_clientes,
+    obtener_productos,
+    obtener_devolucion,
+    obtener_detalle_devolucion,
+    registrar_devolucion,
+)
+
+
+def index(request):
+
+    devoluciones = obtener_devoluciones()
+
+    return render(
+        request,
+        "devoluciones/index.html",
+        {
+            "title": "Devoluciones",
+            "devoluciones": devoluciones,
+        },
+    )
+
+
+def create(request):
+
+    if request.method == "POST":
+
+        data = {
+            "cliente_id": int(request.POST.get("cliente")),
+            "usuario_id": 1,   # luego lo reemplazaremos por request.user
+            "motivo": request.POST.get("motivo"),
+            "productos": json.loads(
+                request.POST.get("productos_json")
+            )
+        }
+
+        registrar_devolucion(data)
+
+        return redirect("devoluciones")
+
+    clientes = obtener_clientes()
+    productos = obtener_productos()
+
+    return render(
+        request,
+        "devoluciones/create.html",
+        {
+            "title": "Registrar devolución",
+            "clientes": clientes,
+            "productos": productos,
+        },
+    )
+
+
+def detail(request, id):
+
+    devolucion = obtener_devolucion(id)
+
+    detalles = obtener_detalle_devolucion(id)
+
+    return render(
+        request,
+        "devoluciones/detail.html",
+        {
+            "title": "Detalle de devolución",
+            "devolucion": devolucion,
+            "detalles": detalles,
+        },
+    )

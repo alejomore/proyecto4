@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto bg-white rounded-lg shadow">
+
+    <div class="border-b px-8 py-5">
+
+        <h2 class="text-2xl font-bold">
+
+            Detalle de devolución
+
+        </h2>
+
+        <p class="text-gray-500">
+
+            Información registrada de la devolución.
+
+        </p>
+
+    </div>
+
+    <div class="grid grid-cols-2 gap-6 p-8">
+
+        <div>
+
+            <p class="text-gray-500">
+
+                Cliente
+
+            </p>
+
+            <p class="font-semibold">
+
+                {{ devolucion.clientes.nombre }}
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <p class="text-gray-500">
+
+                Responsable
+
+            </p>
+
+            <p class="font-semibold">
+
+                {{ devolucion.usuarios.nombre }}
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <p class="text-gray-500">
+
+                Fecha
+
+            </p>
+
+            <p class="font-semibold">
+
+                {{ devolucion.fecha }}
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <p class="text-gray-500">
+
+                Motivo
+
+            </p>
+
+            <p class="font-semibold">
+
+                {{ devolucion.motivo }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="border-t p-8">
+
+        <h3 class="text-xl font-semibold mb-4">
+
+            Productos devueltos
+
+        </h3>
+
+        <table class="w-full">
+
+            <thead class="bg-gray-100">
+
+                <tr>
+
+                    <th class="text-left p-3">
+
+                        Producto
+
+                    </th>
+
+                    <th class="text-left p-3">
+
+                        Cantidad
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for detalle in detalles %}
+
+                <tr class="border-t">
+
+                    <td class="p-3">
+
+                        {{ detalle.productos.nombre }}
+
+                    </td>
+
+                    <td class="p-3">
+
+                        {{ detalle.cantidad }}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="2"
+                        class="text-center py-8 text-gray-500">
+
+                        No existen productos registrados.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="border-t p-6 flex justify-end">
+
+        <a
+            href="{% url 'devoluciones' %}"
+            class="bg-red-900 text-white px-5 py-2 rounded">
+
+            Volver
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+<header class="bg-white shadow">
+
+    <div class="flex justify-between items-center px-8 py-5">
+
+        <div>
+
+            <h1 class="text-3xl font-bold text-gray-800">
+
+                {{ title }}
+
+            </h1>
+
+            <p class="text-gray-500">
+
+                Sistema de Gestión Ancisa
+
+            </p>
+
+        </div>
+
+        <div class="text-right">
+
+            {% if user.is_authenticated %}
+
+                <p class="font-semibold">
+
+                    {{ user.username }}
+
+                </p>
+
+                <small class="text-gray-500">
+
+                    Usuario autenticado
+
+                </small>
+
+            {% else %}
+
+                <small class="text-gray-500">
+
+                    Invitado
+
+                </small>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</header>
