@@ -15,6 +15,7 @@ import os
 import pymysql
 
 pymysql.install_as_MySQLdb()
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -80,11 +81,11 @@ WSGI_APPLICATION = 'backend_data_server.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('MYSQLDATABASE'),
-        'USER': os.environ.get('MYSQLUSER'),
-        'PASSWORD': os.environ.get('MYSQLPASSWORD'),
-        'HOST': os.environ.get('MYSQLHOST'),
-        'PORT': os.environ.get('MYSQLPORT'),
+        'NAME': 'security',
+        'USER': 'django',
+        'PASSWORD': 'Prueba123',
+        'HOST': '127.0.0.1',
+        'PORT': '3306',
     }
 }
 
@@ -121,8 +122,8 @@ USE_TZ = True
 
 API_URL = 'https://proyecto3.fastapicloud.dev'
 
+
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
 
@@ -131,10 +132,18 @@ STATICFILES_DIRS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-  "https://localhost:8000",
-  "http://127.0.0.1:8000"
+    "https://localhost:8000",
+    "http://127.0.0.1:8000"
 ]
 
 ALLOWED_HOSTS = [
-  "*",
+    "*",
 ]
+
+# =====================================
+# CONFIGURACIÓN DE AUTENTICACIÓN
+# =====================================
+
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "index"
+LOGOUT_REDIRECT_URL = "login"
