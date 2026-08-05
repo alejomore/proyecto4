@@ -1,7 +1,30 @@
 from django.shortcuts import render
 
-# Create your views here.
-from django.http import HttpResponse
+from .api import (
+    obtener_productos,
+    obtener_clientes,
+    obtener_devoluciones,
+    obtener_movimientos,
+)
+
 
 def index(request):
-    return render(request, "homepage/index.html")
+
+    productos = obtener_productos()
+    clientes = obtener_clientes()
+    devoluciones = obtener_devoluciones()
+    movimientos = obtener_movimientos()
+
+    context = {
+        "title": "Inicio",
+        "total_productos": len(productos),
+        "total_clientes": len(clientes),
+        "total_devoluciones": len(devoluciones),
+        "total_movimientos": len(movimientos),
+    }
+
+    return render(
+        request,
+        "homepage/index.html",
+        context,
+    )
