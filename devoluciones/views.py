@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 import json
 
 from .api import (
@@ -11,6 +12,7 @@ from .api import (
 )
 
 
+@login_required(login_url="login")
 def index(request):
 
     devoluciones = obtener_devoluciones()
@@ -25,14 +27,20 @@ def index(request):
     )
 
 
+@login_required(login_url="login")
 def create(request):
 
     if request.method == "POST":
 
         data = {
             "cliente_id": int(request.POST.get("cliente")),
-            "usuario_id": 1,   # luego lo reemplazaremos por request.user
+
+            # Si luego tu API recibe el id del usuario,
+            # aquí ya queda preparado.
+            "usuario_id": request.user.id,
+
             "motivo": request.POST.get("motivo"),
+
             "productos": json.loads(
                 request.POST.get("productos_json")
             )
@@ -56,6 +64,7 @@ def create(request):
     )
 
 
+@login_required(login_url="login")
 def detail(request, id):
 
     devolucion = obtener_devolucion(id)

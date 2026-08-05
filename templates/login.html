@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar Sesión | ANCISA</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex">
+
+        <!-- Panel izquierdo -->
+        <div class="hidden md:flex w-1/2 bg-red-900 items-center justify-center">
+
+            <div class="text-center text-white">
+
+                <!-- Logo -->
+                <img
+                    src="/static/img/ancisa_logo.png"
+                    alt="ANCISA"
+                    class="w-56 mx-auto mb-8">
+
+                <h1 class="text-5xl font-bold mb-4">
+
+                    ANCISA
+
+                </h1>
+
+                <p class="text-xl">
+
+                    Sistema de Gestión
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Panel derecho -->
+        <div class="w-full md:w-1/2 flex items-center justify-center">
+
+            <div class="bg-white shadow-xl rounded-xl p-10 w-full max-w-md">
+
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">
+
+                    Bienvenido
+
+                </h2>
+
+                <p class="text-center text-gray-500 mb-8">
+
+                    Ingrese sus credenciales para continuar
+
+                </p>
+
+                {% if error %}
+
+                <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded mb-6">
+
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-5">
+
+                        <label class="block text-gray-700 mb-2">
+
+                            Usuario
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-800"
+                            placeholder="Ingrese su usuario"
+                            required>
+
+                    </div>
+
+                    <div class="mb-6">
+
+                        <label class="block text-gray-700 mb-2">
+
+                            Contraseña
+
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-800"
+                            placeholder="Ingrese su contraseña"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-red-900 hover:bg-red-800 text-white py-3 rounded-lg font-semibold transition">
+
+                        Iniciar sesión
+
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-8 text-gray-400 text-sm">
+
+                    © 2026 ANCISA
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
