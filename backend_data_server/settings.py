@@ -144,6 +144,6 @@ ALLOWED_HOSTS = [
 # CONFIGURACIÓN DE AUTENTICACIÓN
 # =====================================
 
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "index"
-LOGOUT_REDIRECT_URL = "login"
+LOGIN_URL = "/"
+LOGIN_REDIRECT_URL = "/index/"
+LOGOUT_REDIRECT_URL = "/catalogo/"

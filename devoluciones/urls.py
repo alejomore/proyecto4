@@ -1,9 +1,7 @@
 from django.urls import path
-
 from . import views
 
 urlpatterns = [
-
     path(
         "",
         views.index,
@@ -11,7 +9,7 @@ urlpatterns = [
     ),
 
     path(
-        "nueva/",
+        "crear/",
         views.create,
         name="crear_devolucion",
     ),
@@ -21,5 +19,4 @@ urlpatterns = [
         views.detail,
         name="detalle_devolucion",
     ),
-
 ]

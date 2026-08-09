@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="mb-8">
+
+    <!-- VOLVER AL CATÁLOGO -->
+
+    <div class="mb-6">
+
+        <a
+            href="{% url 'catalogo' %}"
+            class="text-red-900 hover:text-red-700 font-medium"
+        >
+            ← Volver al catálogo
+        </a>
+
+    </div>
+
+
+    <!-- DETALLE DEL PRODUCTO -->
+
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+
+        <div class="grid grid-cols-1 md:grid-cols-2">
+
+
+            <!-- IMAGEN -->
+
+            <div class="bg-gray-100 min-h-[500px] flex items-center justify-center">
+
+                {% if producto.imagen_local %}
+
+                    <img
+                        src="{% static producto.imagen_local %}"
+                        alt="{{ producto.nombre }}"
+                        class="max-w-full max-h-[500px] object-contain p-8"
+                    >
+
+                {% else %}
+
+                    <div class="text-center">
+
+                        <div class="text-gray-300 text-7xl mb-4">
+                            📦
+                        </div>
+
+                        <p class="text-gray-400 text-lg">
+                            Sin imagen disponible
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="p-10 flex flex-col justify-center">
+
+                {% if producto.categoria %}
+
+                    <p class="text-red-800 font-semibold text-lg mb-3">
+                        {{ producto.categoria }}
+                    </p>
+
+                {% endif %}
+
+
+                <h1 class="text-4xl font-bold text-gray-800 mb-6">
+                    {{ producto.nombre }}
+                </h1>
+
+
+                {% if producto.descripcion %}
+
+                    <div class="mb-6">
+
+                        <h2 class="text-xl font-semibold text-gray-800 mb-2">
+                            Descripción
+                        </h2>
+
+                        <p class="text-gray-600 leading-relaxed">
+                            {{ producto.descripcion }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- INFORMACIÓN ADICIONAL -->
+
+                <div class="border-t border-gray-200 pt-6 mt-2">
+
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                        Información del producto
+                    </h2>
+
+                    <div class="space-y-3">
+
+                        {% if producto.id %}
+
+                        <div class="flex justify-between">
+
+                            <span class="text-gray-500">
+                                Código:
+                            </span>
+
+                            <span class="font-semibold text-gray-800">
+                                {{ producto.id }}
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+
+                        {% if producto.categoria %}
+
+                        <div class="flex justify-between">
+
+                            <span class="text-gray-500">
+                                Categoría:
+                            </span>
+
+                            <span class="font-semibold text-gray-800">
+                                {{ producto.categoria }}
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCESO -->
+
+                <div class="mt-8">
+
+                    {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'index' %}"
+                            class="inline-block bg-red-900 hover:bg-red-800 text-white px-6 py-3 rounded-md transition"
+                        >
+                            Ir al panel
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'login' %}?next=/index/"
+                            class="inline-block bg-red-900 hover:bg-red-800 text-white px-6 py-3 rounded-md transition"
+                        >
+                            Iniciar sesión para continuar
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
