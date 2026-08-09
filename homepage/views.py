@@ -130,7 +130,7 @@ IMAGENES_PRODUCTOS = {
         "img/productos/picana res.png",
 
     "picana uruguay":
-        "img/productos/picana uruguay.png",
+        "img/productos/picana uruguaya.png",
 
     "pierna de cerdo":
         "img/productos/pierna de cerdo.png",
