@@ -8,7 +8,6 @@ charset-normalizer==3.4.9
 cryptography==50.0.0
 deprecation==2.1.0
 Django==6.0.7
-fastapi==0.141.1
 gunicorn==26.0.0
 h11==0.16.0
 h2==4.4.1
