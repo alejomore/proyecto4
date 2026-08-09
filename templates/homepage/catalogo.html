@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="mb-8">
+
+    <!-- ENCABEZADO -->
+
+    <div class="flex justify-between items-center mb-6">
+
+        <div>
+
+            <h2 class="text-3xl font-bold text-gray-800">
+                Catálogo de productos
+            </h2>
+
+            <p class="text-gray-500 mt-2">
+                Consulte nuestros productos disponibles.
+            </p>
+
+        </div>
+
+        {% if user.is_authenticated %}
+
+            <a
+                href="{% url 'index' %}"
+                class="bg-red-900 hover:bg-red-800 text-white px-5 py-2 rounded-md transition"
+            >
+                Ir al panel
+            </a>
+
+        {% else %}
+
+            <a
+                href="{% url 'login' %}?next=/index/"
+                class="bg-red-900 hover:bg-red-800 text-white px-5 py-2 rounded-md transition"
+            >
+                Iniciar sesión
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FILTROS -->
+
+    <div class="flex flex-wrap gap-3 mb-8">
+
+        <a
+            href="{% url 'catalogo' %}"
+            class="px-5 py-2 rounded-md border transition
+            {% if not categoria_actual %}
+                bg-red-900 text-white border-red-900
+            {% else %}
+                bg-white text-gray-700 border-gray-300 hover:bg-gray-100
+            {% endif %}"
+        >
+            Todos
+        </a>
+
+
+        <a
+            href="?categoria=Res"
+            class="px-5 py-2 rounded-md border transition
+            {% if categoria_actual == 'Res' %}
+                bg-red-900 text-white border-red-900
+            {% else %}
+                bg-white text-gray-700 border-gray-300 hover:bg-gray-100
+            {% endif %}"
+        >
+            Res
+        </a>
+
+
+        <a
+            href="?categoria=Cerdo"
+            class="px-5 py-2 rounded-md border transition
+            {% if categoria_actual == 'Cerdo' %}
+                bg-red-900 text-white border-red-900
+            {% else %}
+                bg-white text-gray-700 border-gray-300 hover:bg-gray-100
+            {% endif %}"
+        >
+            Cerdo
+        </a>
+
+
+        <a
+            href="?categoria=Embutidos"
+            class="px-5 py-2 rounded-md border transition
+            {% if categoria_actual == 'Embutidos' %}
+                bg-red-900 text-white border-red-900
+            {% else %}
+                bg-white text-gray-700 border-gray-300 hover:bg-gray-100
+            {% endif %}"
+        >
+            Embutidos
+        </a>
+
+
+        <a
+            href="?categoria=Ahumados"
+            class="px-5 py-2 rounded-md border transition
+            {% if categoria_actual == 'Ahumados' %}
+                bg-red-900 text-white border-red-900
+            {% else %}
+                bg-white text-gray-700 border-gray-300 hover:bg-gray-100
+            {% endif %}"
+        >
+            Ahumados
+        </a>
+
+    </div>
+
+
+    <!-- CATÁLOGO -->
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        {% for producto in productos %}
+
+        <div
+            class="bg-white rounded-lg shadow hover:shadow-xl transition overflow-hidden border border-gray-100"
+        >
+
+            <!-- IMAGEN -->
+
+            <div class="w-full h-64 bg-gray-100 flex items-center justify-center">
+
+                {% if producto.imagen_local %}
+
+                    <img
+                        src="{% static producto.imagen_local %}"
+                        alt="{{ producto.nombre }}"
+                        class="w-full h-full object-contain p-4"
+                    >
+
+                {% else %}
+
+                    <div class="text-center">
+
+                        <div class="text-gray-300 text-5xl mb-2">
+                            📦
+                        </div>
+
+                        <span class="text-gray-400">
+                            Sin imagen disponible
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- INFORMACIÓN -->
+
+            <div class="p-5">
+
+                {% if producto.categoria %}
+
+                    <p class="text-sm text-red-800 font-semibold mb-1">
+                        {{ producto.categoria }}
+                    </p>
+
+                {% endif %}
+
+
+                <h3 class="text-xl font-bold text-gray-800">
+                    {{ producto.nombre }}
+                </h3>
+
+
+                {% if producto.descripcion %}
+
+                    <p class="text-gray-500 mt-2 line-clamp-2">
+                        {{ producto.descripcion }}
+                    </p>
+
+                {% else %}
+
+                    <p class="text-gray-400 mt-2">
+                        Producto disponible en nuestro catálogo.
+                    </p>
+
+                {% endif %}
+
+
+                <!-- BOTÓN -->
+
+                <div class="mt-5">
+
+                    <a
+                        href="{% url 'producto_detail' producto.id %}"
+                        class="block text-center bg-red-900 hover:bg-red-800 text-white px-4 py-3 rounded-md transition"
+                    >
+                        Ver producto
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <!-- SIN PRODUCTOS -->
+
+        <div class="col-span-full bg-white rounded-lg shadow p-10 text-center">
+
+            <div class="text-gray-300 text-5xl mb-4">
+                📦
+            </div>
+
+            <p class="text-gray-500 text-lg">
+                No hay productos disponibles.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

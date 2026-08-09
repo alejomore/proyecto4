@@ -12,7 +12,7 @@ from .api import (
 )
 
 
-@login_required(login_url="login")
+@login_required
 def index(request):
 
     devoluciones = obtener_devoluciones()
@@ -27,7 +27,7 @@ def index(request):
     )
 
 
-@login_required(login_url="login")
+@login_required
 def create(request):
 
     if request.method == "POST":
@@ -35,8 +35,7 @@ def create(request):
         data = {
             "cliente_id": int(request.POST.get("cliente")),
 
-            # Si luego tu API recibe el id del usuario,
-            # aquí ya queda preparado.
+            # Ahora usamos el usuario autenticado
             "usuario_id": request.user.id,
 
             "motivo": request.POST.get("motivo"),
@@ -64,7 +63,7 @@ def create(request):
     )
 
 
-@login_required(login_url="login")
+@login_required
 def detail(request, id):
 
     devolucion = obtener_devolucion(id)

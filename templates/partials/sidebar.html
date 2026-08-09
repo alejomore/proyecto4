@@ -1,38 +1,87 @@
 {% load static %}
 
-<aside class="w-64 bg-red-900 text-white flex flex-col">
+<aside class="w-72 bg-red-900 text-white min-h-screen flex flex-col">
+
+    <!-- LOGO -->
 
     <div class="p-6 border-b border-red-800">
 
         <img
             src="{% static 'img/ancisa_logo.png' %}"
             class="w-36 mx-auto mb-4"
-            alt="Ancisa">
+            alt="Ancisa"
+        >
 
         <h2 class="text-center text-xl font-bold">
-
             Ancisa
-
         </h2>
 
     </div>
 
+
+    <!-- MENÚ -->
+
     <nav class="flex-1 mt-6">
 
-        <a href="{% url 'index' %}"
-           class="block px-6 py-3 hover:bg-red-800">
+        <!-- INICIO -->
 
+        <a
+            href="{% url 'index' %}"
+            class="block px-6 py-3 hover:bg-red-800 transition"
+        >
             Inicio
-
         </a>
 
-        <a href="{% url 'devoluciones' %}"
-           class="block px-6 py-3 hover:bg-red-800">
 
+        <!-- CATÁLOGO -->
+
+        <a
+            href="{% url 'catalogo' %}"
+            class="block px-6 py-3 hover:bg-red-800 transition"
+        >
+            Catálogo
+        </a>
+
+
+        <!-- DEVOLUCIONES -->
+
+        <a
+            href="{% url 'devoluciones' %}"
+            class="block px-6 py-3 hover:bg-red-800 transition"
+        >
             Devoluciones
-
         </a>
 
     </nav>
+
+
+    <!-- CERRAR SESIÓN -->
+
+    {% if user.is_authenticated %}
+
+    <div class="p-6 border-t border-red-800">
+
+        <div class="mb-3 text-sm">
+
+            <p class="font-semibold">
+                {{ user.username }}
+            </p>
+
+            <p class="text-red-200">
+                Usuario autenticado
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'logout' %}"
+            class="block w-full text-center bg-red-950 hover:bg-black px-4 py-3 rounded-md transition"
+        >
+            Cerrar sesión
+        </a>
+
+    </div>
+
+    {% endif %}
 
 </aside>
