@@ -29,14 +29,6 @@ SECRET_KEY = 'django-insecure-7u%k#oa#6&@^*hyfg77s3(3#l_bl1&$9b4lt$*+ppm&b+%+7p&
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = [
-    "https://*.up.railway.app",
-]
-
-ALLOWED_HOSTS = ['.up.railway.app']
-
-
-
 # Application definition
 
 INSTALLED_APPS = [
@@ -156,8 +148,16 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 ALLOWED_HOSTS = [
-    "*",
+    "localhost",
+    "127.0.0.1",
+    ".up.railway.app",
+    "https://*.up.railway.app",
 ]
+
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https",
+)
 
 # =====================================
 # CONFIGURACIÓN DE AUTENTICACIÓN
